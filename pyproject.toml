@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "a_alpinus"
+version = "0.1.0"
+description = "Project dedicated to the genome analysis of Arthrobacter alpinus"
+requires-python = ">=3.11"
+
+dependencies = [
+    "biopython",
+    "numpy",
+    "torch",
+    "pandas",
+    "pomegranate",
+    "viennarna",
+]
+
+[tool.setuptools.packages.find]
+include = ["src*"]
