@@ -7,6 +7,8 @@ import tarfile
 from src.general import BASE_DIR
 
 BIN_DIR = BASE_DIR / "bin"
+BIN_DIR.mkdir(exist_ok=True)
+
 BLAST_VERSION = "2.17.0" # NCBI BLAST+ version (preferrably latest)
 
 DOWNLOAD_LINK = "https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/{version}/ncbi-blast-{version}+-{suffix}"
