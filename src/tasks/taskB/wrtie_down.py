@@ -20,6 +20,7 @@ DATA_DIR = BASE_DIR / "data"# / f"blastdata_from{TAXON_ID}"
 ART_DIR = BASE_DIR / "artifacts" / "task2"
 DB_DIR = BASE_DIR / "artifacts" / "db"
 
+(BASE_DIR / "artifacts").mkdir(exist_ok=True)
 DATA_DIR.mkdir(exist_ok=True)
 ART_DIR.mkdir(exist_ok=True)
 DB_DIR.mkdir(exist_ok=True)

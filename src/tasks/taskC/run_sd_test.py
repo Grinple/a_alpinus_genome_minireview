@@ -27,7 +27,7 @@ DECODER = "ACGT"
 
 
 ART_DIR = BASE_DIR / "artifacts" / "task3"
-
+(BASE_DIR / "artifacts").mkdir(exist_ok=True)
 
 cds_from_genomic, genomic = load_genome()
 rna_from_genomic = load_rnas()
