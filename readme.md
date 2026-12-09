@@ -22,7 +22,7 @@ On Windows you might have to change the execution policy beforehand. To do this,
 Make sure to have downloaded both full `./src` folder and `./pyproject.toml` from the GitHub repository. After that, while in virtual environment, run
 `python -m pip install -e .`
 
-Now you're ready to use the project!
+Now you're ready to use this project!
 
 Usage
 -----
@@ -82,10 +82,21 @@ To execute a task, write `python.exe .\src\tasks\task{N}\{main_file}.py` in comm
   4.  For each CDS (non-partial, on both strands), an upstream window ending at the start codon is extracted. For every window and every background sequence, the minimum free energy (ΔG) of hybridization with the 16S 3' tail is computed using ViennaRNA's `duplexfold`.
   5.  Each window's ΔG is compared to the background distribution that matches its starting dimer. The p-value is the fraction of background sequences with ΔG equal to or lower (stronger binding) than the window's ΔG.
 
-  Output is printed to the command line: mean, median, min and max p-values, plus the number of windows with p < 0.05. Results from the current run: mean p-value = 0.542, median p-value = 0.562, fraction p<0.05 = 131 / 2766 (≈ 4.7%). Also a table is generated in `.\artifacts\task3\cdss_p_values.csv` where column `name` shows the protein's name and `p_value` - its p-value.
+  Output is printed to the command line: mean, median, min and max p-values, plus the number of windows with p < 0.05. Results from the current run: mean p-value = 0.559, median p-value = 0.583, fraction p<0.05 = 104 / 2766 (≈ 3.7%). Also a table is generated in `.\artifacts\task3\cdss_p_values.csv` where column `name` shows the protein's name and `p_value` - its p-value.
 
   **Interpretation:** if SD motifs were strongly enriched, the p-value distribution would be skewed towards 0 (a large number of highly significant sites). Instead, the distribution is close to uniform, which is consistent with no global SD enrichment. The small tail of significant sites (~3.7%) may correspond to genes that do use SD, but does not support a genome-wide SD-driven initiation mechanism. This is in line with reports of SD-independent (leaderless) translation in several actinobacteria, including Arthrobacter.
 
   **Caveats:** the ΔG computed by `RNA.duplexfold()` is the energy of the hybrid only; it does not model mRNA secondary structure around the site, nor the spacing between the SD motif and the start codon. It is a useful relative score, not an absolute predictor of translation efficiency. The 16S 3' tail used is the last 22 nt of the annotated 16S rRNA. The anti-SD core (CCUCC) is highly conserved across bacteria, so this tail should contain the relevant binding region. A small number of wrapping CDSs (1) are skipped (see Task B caveats).
 
   To get the results, write `python .\src\tasks\taskC\run_sd_test.py`.
+
+Acknowledgments
+---------------
+
+This project relies on the following external tools and libraries:
+- NCBI Datasets CLI – Used for retrieving the protein information of other Arthrobacter species from NCBI.
+  - Reference: National Center for Biotechnology Information (NCBI), U.S. National Library of Medicine.
+- NCBI BLAST+ – Used for local DNA/protein sequence alignments and homology searches.
+  - Citation: Camacho, C., Coulouris, G., Avagyan, V., Ma, N., Papadopoulos, J., Bealer, K., & Madden, T. L. (2009). BLAST+: architecture and applications. BMC Bioinformatics, 10, 421. https://doi.org/10.1186/1471-2105-10-421
+- ViennaRNA Package – Used for RNA secondary structure prediction and thermodynamic calculations to determine the ability of 16S rRNA to bind with assumed Shine-Dalgarno regions (installed via PyPI).
+  - Citation: Lorenz, R., Bernhart, S. H., Höner zu Siederdissen, C., Tafer, H., Flamm, C., Stadler, P. F., & Hofacker, I. L. (2011). ViennaRNA Package 2.0. Algorithms for Molecular Biology, 6(1), 26. https://doi.org/10.1186/1748-7188-6-26
